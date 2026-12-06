@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>EduVQA-VN: hỏi đáp Vật lí 12 qua hình ảnh</title>
+<meta name="description" content="Tải ảnh hình vẽ Vật lí 12, hỏi bằng tiếng Việt và nhận câu trả lời kèm lời giải từ mô hình BLIP-2 và Flan-T5.">
+<link rel="stylesheet" href="/vendor/fonts.css">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+
+<div class="frame">
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="logo" href="#/hoi" aria-label="EduVQA-VN, về trang hỏi">Edu<span class="logo-pill">VQA</span><span class="logo-vn">VN</span></a>
+    <span class="topbar-name" id="topbarName">Hỏi một câu</span>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Mở danh mục">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+    <nav class="links" id="nav" aria-label="Chính">
+      <a class="nav-item" href="#/hoi" data-view="hoi">Hỏi một câu</a>
+      <a class="nav-item" href="#/lich-su" data-view="lich-su">Các câu đã hỏi<span class="count" id="historyCount" hidden></span></a>
+      <a class="nav-item" href="#/ve-mo-hinh" data-view="ve-mo-hinh">Về mô hình</a>
+      <span class="mode" id="modeBadge" role="status">Đang kiểm tra máy chủ</span>
+    </nav>
+  </header>
+
+  <main id="main" class="canvas" tabindex="-1">
+
+    <!-- Hỏi một câu -->
+    <section class="view" id="view-hoi" aria-labelledby="h-hoi">
+      <div class="hero">
+        <canvas id="hero3d" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="deco" aria-hidden="true">
+          <span class="orb orb-a" data-depth="18"></span>
+          <span class="orb orb-b" data-depth="-12"></span>
+          <span class="orb orb-c" data-depth="24"></span>
+          <span class="orb orb-d" data-depth="-20"></span>
+          <svg class="ring" viewBox="0 0 220 220" data-depth="8">
+            <defs>
+              <linearGradient id="ringStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffcf8a" stop-opacity=".9"/>
+                <stop offset=".55" stop-color="#ff8a3d" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="ringGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+            </defs>
+            <ellipse cx="110" cy="110" rx="78" ry="96" fill="none" stroke="url(#ringStroke)" stroke-width="5" filter="url(#ringGlow)" opacity=".7"/>
+            <ellipse cx="110" cy="110" rx="78" ry="96" fill="none" stroke="url(#ringStroke)" stroke-width="1.6"/>
+            <ellipse cx="114" cy="106" rx="70" ry="90" fill="none" stroke="url(#ringStroke)" stroke-width=".8" opacity=".6"/>
+          </svg>
+          <svg class="dots dots-a" width="34" height="82" viewBox="0 0 34 82"><g fill="currentColor"><circle cx="4" cy="4" r="3"/><circle cx="4" cy="30" r="3"/><circle cx="30" cy="30" r="3"/><circle cx="4" cy="54" r="3"/><circle cx="30" cy="54" r="3"/><circle cx="4" cy="78" r="3"/><circle cx="30" cy="78" r="3"/></g></svg>
+          <svg class="dots dots-b" width="108" height="34" viewBox="0 0 108 34"><g fill="currentColor"><circle cx="4" cy="4" r="3"/><circle cx="30" cy="4" r="3"/><circle cx="56" cy="4" r="3"/><circle cx="82" cy="4" r="3"/><circle cx="4" cy="30" r="3"/><circle cx="30" cy="30" r="3"/><circle cx="56" cy="30" r="3"/><circle cx="82" cy="30" r="3"/><circle cx="104" cy="30" r="3"/></g></svg>
+          <svg class="cross cross-a" width="100" height="20" viewBox="0 0 100 20"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l16 16M18 2 2 18M40 2l16 16M56 2 40 18M78 2l16 16M94 2 78 18"/></g></svg>
+          <svg class="cross cross-b" width="138" height="20" viewBox="0 0 138 20"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l16 16M18 2 2 18M40 2l16 16M56 2 40 18M78 2l16 16M94 2 78 18M116 2l16 16M132 2l-16 16"/></g></svg>
+        </div>
+
+        <h1 id="h-hoi" class="title">Bạn muốn hỏi gì về <span class="hl">hình&nbsp;này</span>?</h1>
+        <p class="sub">Tải ảnh hình vẽ Vật lí 12, hỏi bằng tiếng Việt. Mô hình có thể sai, nên hãy đọc lời giải trước khi tin đáp án.</p>
+        <a class="cta" href="#workbench" id="heroCta"><span>Bắt đầu hỏi</span><span class="cta-dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+      </div>
+
+      <div class="cols" id="workbench">
+        <div class="col col-5">
+          <section class="panel glass p-input" aria-labelledby="h-input">
+            <h2 id="h-input" class="panel-title">Hình và câu hỏi</h2>
+            <div class="drop" id="drop">
+              <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button type="button" class="drop-btn" id="dropBtn">
+                <span class="drop-empty" id="dropEmpty">
+                  <span class="drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14"/></svg></span>
+                  <span class="drop-line">Chọn ảnh hoặc thả vào đây</span>
+                  <span class="drop-meta">PNG, JPEG hoặc WebP, tối đa 8 MB</span>
+                </span>
+                <figure class="sheet" id="sheet" hidden>
+                  <img id="preview" alt="Ảnh bạn đã tải lên">
+                  <figcaption id="previewName"></figcaption>
+                </figure>
+              </button>
+              <button type="button" class="text-btn" id="clearBtn" hidden>Bỏ ảnh này</button>
+            </div>
+            <form id="form" novalidate>
+              <label for="question" class="label">Câu hỏi</label>
+              <textarea id="question" rows="3" maxlength="400" placeholder="Ví dụ: Dòng điện trong cuộn dây chạy theo chiều nào?" aria-describedby="qhint"></textarea>
+              <span class="hint" id="qhint"><span id="qcount">0</span>/400 ký tự. Ctrl + Enter để hỏi.</span>
+              <p class="field-error" id="formError" role="alert" hidden></p>
+              <button type="submit" class="cta cta-wide" id="ask"><span id="askLabel">Hỏi mô hình</span><span class="cta-dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            </form>
+          </section>
+
+          <section class="panel glass p-recent" aria-labelledby="h-recent">
+            <div class="panel-head">
+              <h2 id="h-recent" class="panel-title">Gần đây</h2>
+              <a href="#/lich-su" class="link" id="seeAll" hidden>Xem tất cả</a>
+            </div>
+            <ul class="recent" id="recent"></ul>
+          </section>
+        </div>
+
+        <div class="col col-7">
+          <section class="panel glass p-answer answer" id="answerPanel" aria-labelledby="h-answer" aria-live="polite" aria-busy="false">
+            <h2 id="h-answer" class="panel-title">Câu trả lời</h2>
+            <div id="answerBody"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="tips-wrap" aria-labelledby="h-tips">
+        <h2 id="h-tips" class="section-title">Hỏi sao cho mô hình hiểu</h2>
+        <ul class="tips">
+          <li class="card card-field">
+            <div class="card-art" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span></div>
+            <div class="card-type"><span class="card-big">Từ trường</span><span class="card-small">Chỉ hỏi một việc, nêu rõ vật nào trong hình.</span></div>
+            <div class="card-bar">
+              <span class="card-q">Dòng điện chạy trong khung dây theo chiều kim đồng hồ hay ngược chiều kim đồng hồ?</span>
+              <button type="button" class="tip" data-q="Dòng điện chạy trong khung dây theo chiều kim đồng hồ hay ngược chiều kim đồng hồ?">Dùng câu này</button>
+            </div>
+          </li>
+          <li class="card card-gas">
+            <div class="card-art" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span></div>
+            <div class="card-type"><span class="card-big">Chất khí</span><span class="card-small">Gọi đúng tên ký hiệu trên hình, như (1), (2) hay p₁.</span></div>
+            <div class="card-bar">
+              <span class="card-q">Đường nào trong đồ thị ứng với áp suất lớn hơn?</span>
+              <button type="button" class="tip" data-q="Đường nào trong đồ thị ứng với áp suất lớn hơn?">Dùng câu này</button>
+            </div>
+          </li>
+          <li class="card card-meter">
+            <div class="card-art" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span></div>
+            <div class="card-type"><span class="card-big">Đo đạc</span><span class="card-small">Hỏi một đại lượng cụ thể đọc được trên hình.</span></div>
+            <div class="card-bar">
+              <span class="card-q">Số chỉ của ampe kế trên hình là bao nhiêu?</span>
+              <button type="button" class="tip" data-q="Số chỉ của ampe kế trên hình là bao nhiêu?">Dùng câu này</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="pipe-wrap" id="pipeline" aria-labelledby="h-pipe">
+        <h2 id="h-pipe" class="section-title">Một câu hỏi đi qua mô hình như thế nào</h2>
+        <p class="section-sub">Ảnh và câu hỏi đi theo hai đường riêng rồi gặp nhau ở Flan-T5. Mỗi khối dưới đây là một bước thật trong hệ thống.</p>
+        <div class="pipe" id="pipe">
+          <svg class="pipe-lines" id="pipeLines" aria-hidden="true"></svg>
+          <div class="node n-img" data-step="1"><span class="node-k">Đầu vào</span><span class="node-t">Ảnh hình vẽ</span><span class="node-d">PNG, JPEG hoặc WebP</span></div>
+          <div class="node n-vit" data-step="2"><span class="node-k">Thị giác</span><span class="node-t">ViT-L/14</span><span class="node-d">Bộ mã hóa ảnh của BLIP-2, giữ nguyên không huấn luyện</span></div>
+          <div class="node n-qf" data-step="3"><span class="node-k">Cầu nối</span><span class="node-t">Q-Former</span><span class="node-d">Nén ảnh thành 32 vectơ truy vấn</span></div>
+          <div class="node n-q" data-step="1" data-lane="Cùng lúc, câu hỏi đi đường thứ hai"><span class="node-k">Đầu vào</span><span class="node-t">Câu hỏi tiếng Việt</span><span class="node-d">Bạn gõ trong ô câu hỏi</span></div>
+          <div class="node n-tr1" data-step="2"><span class="node-k">Dịch</span><span class="node-t">VinAI Translate</span><span class="node-d">Việt sang Anh</span></div>
+          <div class="node n-t5 node-lead" data-step="4"><span class="node-k">Ngôn ngữ</span><span class="node-t">Flan-T5-XL</span><span class="node-d">Khoảng 3 tỉ tham số, tinh chỉnh bằng QLoRA (hạng 8, lớp q và v), viết đáp án và lời giải</span></div>
+          <div class="node n-tr2" data-step="5"><span class="node-k">Dịch</span><span class="node-t">VinAI Translate</span><span class="node-d">Anh sang Việt</span></div>
+          <div class="node n-out" data-step="6"><span class="node-k">Kết quả</span><span class="node-t">Đáp án và lời giải</span><span class="node-d">Hiện trong khung Câu trả lời</span></div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Các câu đã hỏi -->
+    <section class="view" id="view-lich-su" aria-labelledby="h-history" hidden>
+      <div class="page-head">
+        <h1 id="h-history" class="title title-sm">Các câu <span class="hl">đã hỏi</span></h1>
+        <p class="sub" id="historySub">Lưu ngay trong trình duyệt này, không gửi đi đâu.</p>
+      </div>
+      <section class="panel glass" aria-label="Danh sách câu đã hỏi">
+        <div class="panel-head">
+          <span class="hint" id="historyTotal"></span>
+          <button class="text-btn" id="clearHistory" type="button" hidden>Xóa hết lịch sử</button>
+        </div>
+        <ul class="history" id="historyList"></ul>
+      </section>
+    </section>
+
+    <!-- Về mô hình -->
+    <section class="view" id="view-ve-mo-hinh" aria-labelledby="h-about" hidden>
+      <div class="page-head">
+        <h1 id="h-about" class="title title-sm">Về <span class="hl">mô hình</span></h1>
+        <p class="sub">Một đề tài khóa luận tốt nghiệp. Trang này nói những gì mô hình làm được và những gì chưa.</p>
+      </div>
+      <div class="about">
+        <section class="panel glass span-wide" aria-labelledby="h-path">
+          <h2 id="h-path" class="panel-title">Câu hỏi đi qua những bước nào</h2>
+          <ol class="path">
+            <li><b>Bạn hỏi bằng tiếng Việt.</b> Câu hỏi được dịch sang tiếng Anh bằng VinAI Translate.</li>
+            <li><b>Mô hình đọc ảnh và câu hỏi tiếng Anh.</b> Ảnh đi qua BLIP-2 (ViT-L/14 và Q-Former), rồi Flan-T5-XL viết câu trả lời và lời giải.</li>
+            <li><b>Kết quả được dịch ngược sang tiếng Việt</b> và hiển thị cho bạn.</li>
+          </ol>
+          <p class="note">Lỗi có thể xuất hiện ở bất kỳ bước nào. Mục "Đường đi của câu hỏi" dưới mỗi câu trả lời cho bạn xem câu tiếng Anh mà mô hình thực sự nhận được.</p>
+        </section>
+        <section class="panel glass" aria-labelledby="h-limits">
+          <h2 id="h-limits" class="panel-title">Giới hạn cần biết</h2>
+          <ul class="limits">
+            <li>Mô hình mới được tinh chỉnh trên khoảng 600 mẫu Vật lí 12. Trên tập kiểm tra nội bộ (khoảng 136 câu), bản tốt nhất đúng 18,4%, còn mô hình gốc chưa tinh chỉnh là 0%. Kết quả trên tập Test chưa có.</li>
+            <li>Khâu dịch Việt sang Anh chưa đạt mức nhóm đặt ra: đọc thử cho thấy khoảng 75% bản dịch đúng nghĩa, và chưa có người duyệt độc lập. Các từ chỉ hướng như trái và phải cần đọc lại cẩn thận.</li>
+            <li>Con số "độ chắc chắn" chỉ cho biết mô hình thấy mình viết câu trả lời có trôi chảy không. Nó chưa được hiệu chỉnh, nên đừng đọc nó như xác suất đúng.</li>
+            <li>Mô hình không thay giáo viên. Với bài kiểm tra hay bài thi, hãy kiểm tra lại bằng sách giáo khoa.</li>
+          </ul>
+        </section>
+        <section class="panel glass" aria-labelledby="h-facts">
+          <h2 id="h-facts" class="panel-title">Máy chủ đang dùng</h2>
+          <dl class="facts" id="facts"></dl>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="team">
+      <span class="team-big">Edu<span class="logo-pill">VQA</span></span>
+      <dl class="team-list">
+        <div><dt>Thực hiện</dt><dd>Nguyễn Tâm Hữu Quang, Thạch Đa Ril</dd></div>
+        <div><dt>Giảng viên hướng dẫn</dt><dd>TS. Lê Thị Vĩnh Thanh</dd></div>
+        <div><dt>Mô hình</dt><dd>BLIP-2, Flan-T5-XL, VinAI Translate</dd></div>
+      </dl>
+    </div>
+    <p class="foot-line">Khóa luận tốt nghiệp: Hệ thống hỏi đáp thị giác ứng dụng trong giáo dục sử dụng BLIP-2 và LLM.</p>
+  </footer>
+</div>
+
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js" } }</script>
+<script src="/vendor/motion.js"></script>
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/vendor/lenis.min.js"></script>
+<script src="/assets/app.js"></script>
+<script src="/assets/story.js"></script>
+<script type="module" src="/assets/hero3d.js"></script>
+</body>
+</html>

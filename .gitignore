@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+.env
+.venv*/
+# Ảnh bắt nguồn từ sách giáo khoa, không đăng công khai
+09_UngDung_Web/bo_thu_demo/anh/

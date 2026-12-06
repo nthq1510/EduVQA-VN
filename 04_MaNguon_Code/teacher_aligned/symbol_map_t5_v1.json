@@ -1,0 +1,19 @@
+{
+ "version": "t5-tags-v1",
+ "purpose": "Characters the Flan-T5-XL tokenizer keeps (not <unk>). Built 2026-11-07 by scanning code points with the tokenizer; Train/Validation only, Test never read.",
+ "tokenizer": {
+  "model": "google/flan-t5-xl",
+  "revision": "7d6315df2c2fb742f0f5b556879d730926ca9001",
+  "spiece_model_sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+  "tokenizer_json_sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+ },
+ "scanned_ranges": [
+  "U+0020-U+007E",
+  "U+00A0-U+024F",
+  "U+0370-U+03FF",
+  "U+1E00-U+1EFF",
+  "U+2000-U+2BFF"
+ ],
+ "ascii_unsafe": "<\\^`{}~",
+ "non_ascii_safe": " £ª«®°²³¹º»ÉÎÜßàáâäçèéêîóôöùûüăĲĳşţſǇǈǉǊǋǌǱǲǳșț;           –—‘’“”„•․‥…   ′″‴‼⁇⁈⁉⁗ ⁰ⁱ⁴⁵⁶⁷⁸⁹⁺⁼⁽⁾ⁿ₀₁₂₃₄₅₆₇₈₉₊₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜ₨€℀℁ℂ℃℅℆℉ℊℋℌℍℎℐℑℒℓℕ№ℙℚℛℜℝ℠℡™ℤℨKℬℭℯℰℱℳℴℹ℻ⅅⅆⅇⅈⅉⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿ①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ⓪▁⩴⩵⩶"
+}

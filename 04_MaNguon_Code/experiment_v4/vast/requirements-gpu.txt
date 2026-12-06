@@ -1,0 +1,11 @@
+# Candidate CUDA environment; requires actual Vast.ai smoke validation.
+# torch 2.5.1 / torchvision 0.20.1 are installed separately from cu124 index.
+transformers==4.47.1
+peft==0.14.0
+accelerate==1.2.1
+bitsandbytes==0.45.0
+numpy==1.26.4
+Pillow==11.0.0
+sentencepiece==0.2.0
+protobuf==5.29.3
+jsonschema==4.23.0

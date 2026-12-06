@@ -1,0 +1,5 @@
+# Separate CPU reporting environment; observed export versions on 2026-10-31.
+# Do not install into the GPU environment, whose NumPy constraint differs.
+matplotlib==3.10.9
+numpy==2.4.6
+Pillow==12.2.0

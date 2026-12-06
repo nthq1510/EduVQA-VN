@@ -1,0 +1,18 @@
+# Isolated upstream reference environment, not mixed with PEFT's environment.
+# Official BLIP-2 revision before the unrelated 3D dependency was introduced.
+salesforce-lavis @ git+https://github.com/salesforce/LAVIS.git@8491f1d333cce678b1230cb940fb249253f3ea4d
+transformers==4.28.1
+numpy==1.26.4
+Pillow==11.0.0
+# Match the exact requirement declared by the pinned upstream LAVIS commit.
+opencv-python-headless==4.5.5.64
+spacy==3.7.5
+thinc==8.2.5
+huggingface-hub==0.25.2
+sentencepiece==0.2.0
+protobuf==5.29.3
+jsonschema==4.23.0
+# Later Decord Linux wheels carry a CPython 3.6 tag inside a py3 filename.
+# This image-only reference does not decode video; retain an honestly tagged release.
+decord==0.4.2
+safetensors==0.8.0

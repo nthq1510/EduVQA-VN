@@ -1,0 +1,9 @@
+{
+  "description": "Paths only. Replace with real frozen artifacts; no example scores. Relative paths resolve from this plan file.",
+  "runs": {
+    "S0": {"metrics": "S0_metrics.json", "predictions": "S0_predictions.json"},
+    "S1": {"metrics": "S1_metrics.json", "predictions": "S1_predictions.json", "training_directory": "S1_scienceqa_run"},
+    "S2": {"metrics": "S2_metrics.json", "predictions": "S2_predictions.json", "training_directory": "S2_eduvqa_run"},
+    "S3": {"metrics": "S3_metrics.json", "predictions": "S3_predictions.json", "training_directory": "S3_eduvqa_run"}
+  }
+}

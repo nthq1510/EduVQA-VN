@@ -1,0 +1,7 @@
+# Máy chủ, biểu mẫu tải ảnh và bộ kiểm thử API.
+fastapi==0.136.3
+httpx==0.28.1
+python-multipart==0.0.29
+uvicorn==0.48.0
+# Phiên bản Pillow do hồ sơ CPU hoặc GPU chọn.
+Pillow
